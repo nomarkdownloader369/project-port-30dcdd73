@@ -18,15 +18,20 @@ function Trending() {
   const items = VIDEOS.slice(0, 8);
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const paused = useRef(false);
   const go = (i: number) => {
     const el = track.current; const card = el?.children[i] as HTMLElement | undefined;
     if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - (parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0) });
   };
   useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
     const t = setInterval(() => { if (!paused.current) go((idx + 1) % items.length); }, 3500);
     return () => clearInterval(t);
-  }, [idx, items.length]);
+  }, [idx, items.length, playing]);
   const onScroll = () => {
     const el = track.current; if (!el) return;
     const kids = Array.from(el.children) as HTMLElement[];
@@ -57,8 +62,9 @@ function Trending() {
           ))}
       </div>
       <div className="trending-dots" aria-label="Choose slide">
-        {items.map((v, i) => <button key={v.id} type="button" aria-label={`Slide ${i + 1}`} data-active={i === idx} onClick={() => go(i)} />)}
+        {items.map((v, i) => <button key={v.id} type="button" aria-label={`Slide ${i + 1}`} data-active={i === idx} onClick={() => { setPlaying(false); go(i); }} />)}
       </div>
+      <div className="px-3 text-center"><button type="button" className="text-xs text-subtle" onClick={() => setPlaying(!playing)}>{playing ? "Pause slideshow" : "Play slideshow"}</button></div>
     </section>
   );
 }

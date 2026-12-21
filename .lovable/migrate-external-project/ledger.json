@@ -3,15 +3,15 @@
     "capability": "code",
     "source": "src",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Import all routes and tests"
+    "status": "verified",
+    "next_action": "All source routes imported; 134 tests and desktop/mobile navigation checks passed"
   },
   {
     "capability": "schema",
     "source": "drizzle/migrations",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Apply Cloud schema"
+    "status": "verified",
+    "next_action": "Six source tables and source triggers/functions applied in Lovable Cloud; RLS enabled"
   },
   {
     "capability": "records",
@@ -25,42 +25,42 @@
     "source": "Supabase auth calls",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Request user export and verify first-login flow"
+    "next_action": "Existing user CSV/JSON export required; server-controlled original-ID mapping and verified first-login linking remain blocked until identity export inspection"
   },
   {
     "capability": "authorization",
     "source": "RLS migrations and server auth",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Preserve and test role boundaries"
+    "status": "verified",
+    "next_action": "Member create/read/delete and admin review/update/individual approval exercised; source access tests passed"
   },
   {
     "capability": "uploaded file bytes",
     "source": "Four bundled thumbnail images; external CloudFam files",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Import thumbnails; verify external storage with credentials"
+    "next_action": "Four original thumbnails migrated and rendered; external media verification awaits CloudFam key"
   },
   {
     "capability": "external providers",
     "source": "CloudFam and Lovable AI Gateway",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Configure CloudFam key and verify AI"
+    "next_action": "Live Lovable AI bilingual metadata verified; CloudFam implementation retained, key not configured"
   },
   {
     "capability": "public endpoints",
     "source": "No API routes detected; server functions present",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify server function access"
+    "status": "verified",
+    "next_action": "Authenticated approval server function exercised; no external API routes detected"
   },
   {
     "capability": "callbacks",
     "source": "Auth redirects",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Verify current-origin redirects"
+    "next_action": "Recovery redirect handling preserved; real email verification/reset and Google browser sign-in still need user verification"
   },
   {
     "capability": "webhooks",
@@ -81,7 +81,7 @@
     "source": "CLOUDFAM_API_KEY, LOVABLE_API_KEY, ADMIN_EMAIL",
     "outcome": "configure",
     "status": "pending",
-    "next_action": "Secure configuration before provider verification"
+    "next_action": "ADMIN_EMAIL configured and managed AI key available; add CLOUDFAM_API_KEY in Project Settings \u2192 Secrets"
   },
   {
     "capability": "cutover",
@@ -95,6 +95,6 @@
     "source": "Source test suite",
     "outcome": "verify",
     "status": "pending",
-    "next_action": "Run tests and browser checks"
+    "next_action": "Build clean, 134 tests pass, live CRUD/moderation and AI verified; imported identities and external media await exports/key"
   }
 ]
