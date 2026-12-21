@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Preserve JavWave’s TanStack routes and source business rules; migration must retain its existing experience.
+- Keep app records and accounts in Lovable Cloud, and retain CloudFam for externally hosted media.
+- Use the Lovable AI Gateway SDK on the server with the existing model selection; never use a provider proxy.
