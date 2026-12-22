@@ -7,7 +7,8 @@ import { ExternalLink, Play, ThumbsUp, Share2, Flag, Eye, Calendar, Maximize2, M
 import { Thumbnail } from "@/components/Thumbnail";
 import { Page, SectionTitle } from "@/components/Layout";
 import { VideoGrid, QualityBadge } from "@/components/VideoCard";
-import { meta } from "@/components/Browse";
+import { videoHead } from "@/lib/video-seo";
+import { getVideoSeo } from "@/lib/video-seo.functions";
 import { getVideo, VIDEOS } from "@/lib/data";
 import { SELECT, isUuid, toCard, fetchApproved, type DbVideo } from "@/lib/videos";
 import { useAuth } from "@/lib/auth";
@@ -16,10 +17,10 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/video/$id")({
-  head: ({ params }) => {
-    const d = getVideo(params.id);
-    return { meta: [...meta(`${d?.title ?? "Watch video"} — JavWave`, "Watch this video on JavWave."), ...(d?.thumb.startsWith("https://") ? [{ property: "og:image", content: d.thumb }, { name: "twitter:image", content: d.thumb }] : [])] };
-  },
+  loader: ({ params }) => getVideoSeo({ data: { id: params.id } }),
+  head: ({ loaderData }) => videoHead(loaderData?.video ?? null, loaderData?.canonical ?? ""),
+  errorComponent: () => <Page><div className="studio-empty">Unable to load video information. Please refresh.</div></Page>,
+  notFoundComponent: () => <Page><div className="studio-empty">Video not found.</div></Page>,
   component: V,
 });
 

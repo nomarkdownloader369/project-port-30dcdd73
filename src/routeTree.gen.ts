@@ -23,8 +23,10 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as UploadRouteImport } from './routes/upload'
+import { Route as AdminSourcesRouteImport } from './routes/admin_.sources'
 import { Route as CategoryNameRouteImport } from './routes/category.$name'
 import { Route as VideoIdRouteImport } from './routes/video.$id'
+import { Route as ApiPublicJobsHarvestRouteImport } from './routes/api/public/jobs/harvest'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -96,6 +98,11 @@ const UploadRoute = UploadRouteImport.update({
   path: '/upload',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminSourcesRoute = AdminSourcesRouteImport.update({
+  id: '/admin_/sources',
+  path: '/admin/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoryNameRoute = CategoryNameRouteImport.update({
   id: '/category/$name',
   path: '/category/$name',
@@ -104,6 +111,11 @@ const CategoryNameRoute = CategoryNameRouteImport.update({
 const VideoIdRoute = VideoIdRouteImport.update({
   id: '/video/$id',
   path: '/video/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsHarvestRoute = ApiPublicJobsHarvestRouteImport.update({
+  id: '/api/public/jobs/harvest',
+  path: '/api/public/jobs/harvest',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -122,8 +134,10 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/trending': typeof TrendingRoute
   '/upload': typeof UploadRoute
+  '/admin/sources': typeof AdminSourcesRoute
   '/category/$name': typeof CategoryNameRoute
   '/video/$id': typeof VideoIdRoute
+  '/api/public/jobs/harvest': typeof ApiPublicJobsHarvestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,8 +154,10 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/trending': typeof TrendingRoute
   '/upload': typeof UploadRoute
+  '/admin/sources': typeof AdminSourcesRoute
   '/category/$name': typeof CategoryNameRoute
   '/video/$id': typeof VideoIdRoute
+  '/api/public/jobs/harvest': typeof ApiPublicJobsHarvestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -159,8 +175,10 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/trending': typeof TrendingRoute
   '/upload': typeof UploadRoute
+  '/admin_/sources': typeof AdminSourcesRoute
   '/category/$name': typeof CategoryNameRoute
   '/video/$id': typeof VideoIdRoute
+  '/api/public/jobs/harvest': typeof ApiPublicJobsHarvestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -179,8 +197,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/trending'
     | '/upload'
+    | '/admin/sources'
     | '/category/$name'
     | '/video/$id'
+    | '/api/public/jobs/harvest'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -197,8 +217,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/trending'
     | '/upload'
+    | '/admin/sources'
     | '/category/$name'
     | '/video/$id'
+    | '/api/public/jobs/harvest'
   id:
     | '__root__'
     | '/'
@@ -215,8 +237,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/trending'
     | '/upload'
+    | '/admin_/sources'
     | '/category/$name'
     | '/video/$id'
+    | '/api/public/jobs/harvest'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -234,8 +258,10 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   TrendingRoute: typeof TrendingRoute
   UploadRoute: typeof UploadRoute
+  AdminSourcesRoute: typeof AdminSourcesRoute
   CategoryNameRoute: typeof CategoryNameRoute
   VideoIdRoute: typeof VideoIdRoute
+  ApiPublicJobsHarvestRoute: typeof ApiPublicJobsHarvestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -338,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UploadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin_/sources': {
+      id: '/admin_/sources'
+      path: '/admin/sources'
+      fullPath: '/admin/sources'
+      preLoaderRoute: typeof AdminSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/category/$name': {
       id: '/category/$name'
       path: '/category/$name'
@@ -350,6 +383,13 @@ declare module '@tanstack/react-router' {
       path: '/video/$id'
       fullPath: '/video/$id'
       preLoaderRoute: typeof VideoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/harvest': {
+      id: '/api/public/jobs/harvest'
+      path: '/api/public/jobs/harvest'
+      fullPath: '/api/public/jobs/harvest'
+      preLoaderRoute: typeof ApiPublicJobsHarvestRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -370,8 +410,10 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   TrendingRoute: TrendingRoute,
   UploadRoute: UploadRoute,
+  AdminSourcesRoute: AdminSourcesRoute,
   CategoryNameRoute: CategoryNameRoute,
   VideoIdRoute: VideoIdRoute,
+  ApiPublicJobsHarvestRoute: ApiPublicJobsHarvestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

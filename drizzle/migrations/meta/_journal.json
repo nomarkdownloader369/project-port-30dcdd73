@@ -8,6 +8,13 @@
       "when": 1797873691571,
       "tag": "0000_import_javwave_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797931777253,
+      "tag": "0001_admin_harvester_and_video_duration",
+      "breakpoints": true
     }
   ]
 }

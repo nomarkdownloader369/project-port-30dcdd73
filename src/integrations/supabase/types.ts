@@ -14,6 +14,115 @@ export type Database = {
   }
   public: {
     Tables: {
+      harvester_items: {
+        Row: {
+          created_at: string
+          embed_url: string
+          id: string
+          source_id: string
+          video_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          embed_url: string
+          id?: string
+          source_id: string
+          video_id: string
+        }
+        Update: {
+          created_at?: string
+          embed_url?: string
+          id?: string
+          source_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "harvester_items_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "harvester_sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "harvester_items_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      harvester_sources: {
+        Row: {
+          active: boolean
+          auto_detect: boolean
+          batch_size: number
+          created_at: string
+          created_by: string
+          discovered: number
+          errors: number
+          id: string
+          imported: number
+          interval_hours: number
+          job: Json | null
+          last_error: string | null
+          last_sync_at: string | null
+          skipped: number
+          sync_started_at: string | null
+          sync_token: string | null
+          target_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          auto_detect?: boolean
+          batch_size?: number
+          created_at?: string
+          created_by: string
+          discovered?: number
+          errors?: number
+          id?: string
+          imported?: number
+          interval_hours?: number
+          job?: Json | null
+          last_error?: string | null
+          last_sync_at?: string | null
+          skipped?: number
+          sync_started_at?: string | null
+          sync_token?: string | null
+          target_url: string
+        }
+        Update: {
+          active?: boolean
+          auto_detect?: boolean
+          batch_size?: number
+          created_at?: string
+          created_by?: string
+          discovered?: number
+          errors?: number
+          id?: string
+          imported?: number
+          interval_hours?: number
+          job?: Json | null
+          last_error?: string | null
+          last_sync_at?: string | null
+          skipped?: number
+          sync_started_at?: string | null
+          sync_token?: string | null
+          target_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "harvester_sources_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -212,6 +321,7 @@ export type Database = {
           category: string
           created_at: string
           description: string
+          duration_seconds: number | null
           embed_url: string
           id: string
           quality: Database["public"]["Enums"]["video_quality"]
@@ -231,6 +341,7 @@ export type Database = {
           category: string
           created_at?: string
           description?: string
+          duration_seconds?: number | null
           embed_url: string
           id?: string
           quality?: Database["public"]["Enums"]["video_quality"]
@@ -249,6 +360,7 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string
+          duration_seconds?: number | null
           embed_url?: string
           id?: string
           quality?: Database["public"]["Enums"]["video_quality"]
@@ -277,6 +389,34 @@ export type Database = {
     }
     Functions: {
       approve_videos: { Args: { _video_ids: string[] }; Returns: number }
+      claim_harvester_source: {
+        Args: { _id: string; _token: string }
+        Returns: {
+          active: boolean
+          auto_detect: boolean
+          batch_size: number
+          created_at: string
+          created_by: string
+          discovered: number
+          errors: number
+          id: string
+          imported: number
+          interval_hours: number
+          job: Json | null
+          last_error: string | null
+          last_sync_at: string | null
+          skipped: number
+          sync_started_at: string | null
+          sync_token: string | null
+          target_url: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "harvester_sources"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       claim_video_preparation: { Args: { _payload: Json }; Returns: Json }
       has_role: {
         Args: {
@@ -286,6 +426,19 @@ export type Database = {
         Returns: boolean
       }
       increment_views: { Args: { _video_id: string }; Returns: undefined }
+      ingest_harvester_video: {
+        Args: {
+          _description: string
+          _duration: number
+          _embed: string
+          _source: string
+          _thumbnail: string
+          _title: string
+          _token: string
+          _uploaded: string
+        }
+        Returns: boolean
+      }
       manage_video_preparation: {
         Args: { _action: string; _payload: Json }
         Returns: Json

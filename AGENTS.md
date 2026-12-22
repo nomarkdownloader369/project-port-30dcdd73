@@ -33,3 +33,5 @@ use the editor.
 - Preserve JavWave’s TanStack routes and source business rules; migration must retain its existing experience.
 - Keep app records and accounts in Lovable Cloud, and retain CloudFam for externally hosted media.
 - Use the Lovable AI Gateway SDK on the server with the existing model selection; never use a provider proxy.
+
+- Source harvesting uses server-side Firecrawl jobs persisted in Lovable Cloud, with admin-only access and pending-review imports; scheduled callbacks only advance bounded durable stages.
